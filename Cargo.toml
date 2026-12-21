@@ -1,0 +1,26 @@
+[package]
+name = "stash-bag-capacity"
+description = "Configurable stash bag capacity mod for PengVIn ModLoader ABI v1.6"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[lib]
+name = "stash_bag_capacity"
+crate-type = ["cdylib"]
+
+[dependencies]
+pengvin-mod = { path = "vendor/pengvin-mod" }
+
+[profile.release]
+opt-level = 2
+lto = "thin"
+
+# PengVIn builds mods added by source link with this profile.
+[profile.quick]
+inherits = "release"
+lto = "off"
+incremental = true
+
+[workspace]
