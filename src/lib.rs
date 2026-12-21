@@ -24,12 +24,12 @@ const MODE_MAX: u32 = 4;
 const MODE_CUSTOM: u32 = 5;
 
 const MODE_OPTIONS: &[&str] = &[
-    "Vanilla (Original)",
-    "Light (Halve Bucket)",
-    "Medium (Third Bucket)",
-    "Large (Fifth Bucket)",
-    "Max (Category 0)",
-    "Custom (Sliders Below)",
+    "Vanilla (Normal)",
+    "Increased (~2x)",
+    "High (~3x)",
+    "Very High (~5x)",
+    "Maximum (Near-Unlimited)",
+    "Custom (Use Sliders Below)",
 ];
 
 static HOST_PTR: AtomicUsize = AtomicUsize::new(0);
@@ -211,7 +211,7 @@ impl NativeMod for StashBagMod {
         if let Some(id) = cfg.register_choice(
             "mode",
             "Capacity Mode",
-            "Controls how each loot item's volume bucket (0-18) is reduced. Max sets every item to bucket 0.",
+            "How much extra loot fits in a stash bag. Maximum makes every item take the smallest possible space.",
             MODE_OPTIONS,
             MODE_MAX,
             Some(on_mode_change),
@@ -222,8 +222,8 @@ impl NativeMod for StashBagMod {
 
         if let Some(id) = cfg.register_int(
             "max_bucket",
-            "Custom Max Volume Bucket",
-            "Used in Custom mode: caps every loot item's volume category at this bucket (0 = smallest, 18 = largest).",
+            "Custom Max Item Size",
+            "Custom mode only: caps how big any loot item can count as (0 = tiniest / fits the most, 18 = normal max size).",
             0,
             0,
             MAX_VOLUME_BUCKET as i64,
@@ -236,8 +236,8 @@ impl NativeMod for StashBagMod {
 
         if let Some(id) = cfg.register_int(
             "reduce_by",
-            "Custom Bucket Reduction",
-            "Used in Custom mode: subtracts this many buckets from each loot item's category (clamped to 0).",
+            "Custom Size Reduction",
+            "Custom mode only: shrinks every loot item by this many size tiers (0 = no change, higher = more loot fits).",
             0,
             0,
             MAX_VOLUME_BUCKET as i64,

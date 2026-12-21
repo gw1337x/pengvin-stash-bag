@@ -1,7 +1,7 @@
 name = "Stash Bag Capacity"
 version = "1.0.0"
 author = "gw1337x"
-description = "Configurable stash bag loot capacity with live PengVIn mod settings (Vanilla, Light, Medium, Large, Max, or Custom volume bucket cap/reduction)."
+description = "Carry more loot in a single stash bag with live PengVIn mod settings (Vanilla, ~2x, ~3x, ~5x, Maximum, or Custom)."
 library = "libstash_bag_capacity.so"
 abi = "1.6"
 enabled = false
