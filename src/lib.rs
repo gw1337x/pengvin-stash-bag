@@ -24,12 +24,12 @@ const MODE_MAX: u32 = 4;
 const MODE_CUSTOM: u32 = 5;
 
 const MODE_OPTIONS: &[&str] = &[
-    "Vanilla (Normal)",
+    "Vanilla",
     "Increased (~2x)",
     "High (~3x)",
     "Very High (~5x)",
-    "Maximum (Near-Unlimited)",
-    "Custom (Use Sliders Below)",
+    "Maximum",
+    "Custom",
 ];
 
 static HOST_PTR: AtomicUsize = AtomicUsize::new(0);
@@ -200,7 +200,7 @@ impl NativeMod for StashBagMod {
         if let Some(id) = cfg.register_bool(
             "enabled",
             "Enable Stash Bag Capacity",
-            "Toggle stash bag volume reduction on or off live without restarting.",
+            "Toggle stash bag capacity boost on or off live.",
             true,
             Some(on_enabled_change),
             0,
@@ -211,7 +211,7 @@ impl NativeMod for StashBagMod {
         if let Some(id) = cfg.register_choice(
             "mode",
             "Capacity Mode",
-            "How much extra loot fits in a stash bag. Maximum makes every item take the smallest possible space.",
+            "How much extra loot fits in one stash bag.",
             MODE_OPTIONS,
             MODE_MAX,
             Some(on_mode_change),
@@ -223,7 +223,7 @@ impl NativeMod for StashBagMod {
         if let Some(id) = cfg.register_int(
             "max_bucket",
             "Custom Max Item Size",
-            "Custom mode only: caps how big any loot item can count as (0 = tiniest / fits the most, 18 = normal max size).",
+            "Custom mode: max item size tier (0 = tiniest, 18 = normal).",
             0,
             0,
             MAX_VOLUME_BUCKET as i64,
@@ -237,7 +237,7 @@ impl NativeMod for StashBagMod {
         if let Some(id) = cfg.register_int(
             "reduce_by",
             "Custom Size Reduction",
-            "Custom mode only: shrinks every loot item by this many size tiers (0 = no change, higher = more loot fits).",
+            "Custom mode: shrink each item by this many tiers (0-18).",
             0,
             0,
             MAX_VOLUME_BUCKET as i64,
